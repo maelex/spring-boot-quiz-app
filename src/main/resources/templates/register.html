@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Registrate</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <h2>Crear Cuenta</h2>
+    <form th:action="@{/register}" th:object="${user}" method="post" novalidate>
+        <input type="text" th:field="*{username}" placeholder="Usuario" required />
+        <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color: red;"></p>
+
+        <input type="email" th:field="*{email}" placeholder="Correo" required />
+        <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></p>
+        
+        <input type="password" th:field="*{password}" placeholder="Contraseña" required />
+        <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red;"></p>
+        
+        <label>Tipo de Usuario:</label>
+        <select th:field="*{role}">
+            <option value="USER">Usuario Regular</option>
+            <option value="ADMIN">Administrador</option>
+        </select>
+        <p th:if="${#fields.hasErrors('role')}" th:errors="*{role}" style="color: red;"></p>
+
+        <button type="submit">Registrarse</button>
+    </form>
+    <a th:href="@{/login}">¿Ya tienes cuenta? Loguéate aquí</a>
+</body>
+
+</html>

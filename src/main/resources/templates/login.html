@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Iniciar Sesion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <h2>Iniciar Sesión</h2>
+    <div th:if="${param.error}">Usuario o clave incorrectos.</div>
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Usuario" required />
+        <input type="password" name="password" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta? <a th:href="@{/register}">Regístrate aquí</a></p>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Agregar Pregunta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>Nueva Pregunta</h2>
+        <form th:action="@{/admin/add-quiz}" th:object="${question}" method="post" novalidate>
+            
+            <label>Enunciado:</label>
+            <input type="text" th:field="*{questionText}" required />
+            <p th:if="${#fields.hasErrors('questionText')}" th:errors="*{questionText}" style="color: red;"></p>
+
+            <label>Opciones (separadas por comas):</label>
+            <input type="text"  name="rawOptions" placeholder="Java, Python, C++" required />
+            <p th:if="${#fields.hasErrors('options')}" th:errors="*{options}" style="color: red;"></p>
+
+            <label>Opción Correcta:</label>
+            <input type="text" th:field="*{correctAnswer}" required />
+            <p th:if="${#fields.hasErrors('correctAnswer')}" th:errors="*{correctAnswer}" style="color: red;"></p>
+            
+            <button type="submit">Guardar Pregunta</button>
+        </form>
+        <br>
+        <a th:href="@{/home}">Volver al inicio</a>
+    </div>
+</body>
+
+</html>

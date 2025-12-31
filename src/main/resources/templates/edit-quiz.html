@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Editar Pregunta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Editar Pregunta</h2>
+        <form th:action="@{/admin/edit-quiz}" th:object="${question}" method="post" th:method="put">
+            <input type="hidden" th:field="*{id}" />
+
+            <label>Enunciado de la pregunta:</label>
+            <input type="text" th:field="*{questionText}" required />
+
+            <label>Opciones (separadas por comas):</label>
+            <input type="text" name="rawOptions"
+                th:value="${question.options != null ? #strings.listJoin(question.options, ', ') : ''}" required />
+
+            <label>Respuesta Correcta:</label>
+            <input type="text" th:field="*{correctAnswer}" required />
+
+            <button type="submit">Actualizar Cuestionario</button>
+        </form>
+        <br>
+        <a th:href="@{/home}">Cancelar y volver</a>
+    </div>
+</body>
+
+</html>

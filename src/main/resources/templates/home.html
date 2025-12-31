@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Panel de Cuestionarios</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <h1>Bienvenido, <span sec:authentication="name">Usuario</span></h1>
+
+    <div sec:authorize="hasRole('ADMIN')">
+        <h3>Gestión de Preguntas - Admin</h3>
+        <a th:href="@{/admin/add-quiz}">+ Agregar Nueva Pregunta</a>
+        <table border="1">
+            <tr th:each="q : ${questions}">
+                <td th:text="${q.questionText}">Pregunta</td>
+                <td>
+                    <a th:href="@{/admin/edit-quiz/{id}(id=${q.id})}">Editar</a>
+                    <form th:action="@{/admin/delete-quiz/{id}(id=${q.id})}" th:method="delete" style="display:inline;">
+                        <button type="submit" style="background:none; border:none; color:blue; text-decoration:underline; cursor:pointer; padding:0;">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div sec:authorize="hasRole('USER')">
+        <h3>Tu Cuestionario</h3>
+        <form th:action="@{/submit-quiz}" method="post">
+            <div th:each="q : ${questions}">
+                <p th:text="${q.questionText}"></p>
+                <div th:each="opt : ${q.options}">
+                    <input type="radio" 
+                    th:name="'q' + ${q.id}" 
+                    th:value="${opt}" 
+                    required />
+                    <label th:text="${opt}"></label>
+                </div>
+            </div>
+            <button type="submit">Enviar Respuestas</button>
+        </form>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar Sesión</button>
+    </form>
+</body>
+
+</html>
